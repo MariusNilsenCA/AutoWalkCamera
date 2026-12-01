@@ -56,4 +56,6 @@ WoWDeck installs the latest release and finds updates by itself.
 
 ## Making a release
 
-Push a version tag, for example `v1.0.1`. GitHub Actions then builds `AutoWalkCamera-v1.0.1-forever.zip` and a `release.json`, and publishes them as a release.
+1. On GitHub, open **Releases → Draft a new release**.
+2. Type a new tag such as `v1.0.1` and click **Create new tag**, then **Publish release**.
+3. About a minute later, GitHub Actions attaches `AutoWalkCamera-v1.0.1-forever.zip` and a `release.json` to the release. WoWDeck needs these two files.
