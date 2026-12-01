@@ -43,3 +43,17 @@ You can change these values at the top of `AutoWalkCamera.lua`:
 | `LEFT_X`, `LEFT_Y` | `1`, `2` | Axis numbers of the left stick (check with `/awcam axes`) |
 | `ENTER_DELAY` | `0.3` | Seconds of autowalk before the settings change |
 | `EXIT_DELAY` | `0.3` | Seconds of stopping before the settings are restored |
+
+## Install with WoWDeck (Steam Deck)
+
+In WoWDeck, go to **Get Addons → Manual Install** and paste:
+
+```
+MariusNilsenCA/AutoWalkCamera
+```
+
+WoWDeck installs the latest release and finds updates by itself.
+
+## Making a release
+
+Push a version tag, for example `v1.0.1`. GitHub Actions then builds `AutoWalkCamera-v1.0.1-forever.zip` and a `release.json`, and publishes them as a release.
