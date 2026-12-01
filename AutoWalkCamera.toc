@@ -1,0 +1,5 @@
+## Interface: 16001
+## Title: AutoWalkCamera
+## Notes: Camera follows the character while autowalking
+## SavedVariables: AutoWalkCameraDB
+AutoWalkCamera.lua

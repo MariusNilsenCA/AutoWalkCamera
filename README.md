@@ -1,0 +1,45 @@
+# AutoWalkCamera
+
+A World of Warcraft addon for gamepad players. While your character autowalks, the camera follows behind you.
+
+## What it does
+
+When your character is moving and you have released the left stick (autowalk / autorun), the addon waits a short moment and then changes these settings:
+
+| CVar | Value | Effect |
+|---|---|---|
+| `GamepadCameraFollowOnStick` | `1` | Camera follows the character |
+| `GamePadTankTurnSpeed` | `1` | Tank controls: left/right on the stick turns the character (optional, see `/awcam tank`) |
+| `GamePadRunThreshold` | `0` | Always run, never walk |
+
+Your old values are saved first. When autowalk ends, they are put back. Autowalk ends when you stop, or when you push the stick forward or back. Left and right on the stick don't end it.
+
+- Autowalk on a flight path (taxi) doesn't count.
+- In combat the game hides your speed from addons, so the addon pauses until it can read it again.
+- If you `/reload` or log out during autowalk, your old values are restored at the next login.
+
+## Install
+
+Copy the `AutoWalkCamera` folder into your game's `Interface/AddOns/` folder.
+
+## Commands
+
+| Command | Effect |
+|---|---|
+| `/awcam` | Show the state, the current values and the saved values |
+| `/awcam help` | Show the command list |
+| `/awcam tank` | Switch tank controls during autowalk on or off |
+| `/awcam tank on` / `off` | Turn tank controls on or off |
+| `/awcam debug` | Switch debug messages on or off |
+| `/awcam axes` | Show the stick axis numbers (push the left stick for 4 seconds) |
+
+## Settings
+
+You can change these values at the top of `AutoWalkCamera.lua`:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `DEADZONE` | `0.25` | A stick push below this value counts as released |
+| `LEFT_X`, `LEFT_Y` | `1`, `2` | Axis numbers of the left stick (check with `/awcam axes`) |
+| `ENTER_DELAY` | `0.3` | Seconds of autowalk before the settings change |
+| `EXIT_DELAY` | `0.3` | Seconds of stopping before the settings are restored |
