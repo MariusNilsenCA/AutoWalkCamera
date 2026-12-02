@@ -15,7 +15,8 @@ When your character is moving and you have released the left stick (autowalk / a
 Your old values are saved first. When autowalk ends, they are put back. Autowalk ends when you stop, or when you push the stick forward or back. Left and right on the stick don't end it.
 
 - Autowalk on a flight path (taxi) doesn't count.
-- In combat the game hides your speed from addons, so the addon pauses until it can read it again.
+- Entering combat ends autowalk mode at once and puts your old values back. It doesn't start again until combat is over.
+- If the game refuses to change a setting during combat, the addon puts the old value back as soon as combat ends.
 - If you `/reload` or log out during autowalk, your old values are restored at the next login.
 
 ## Install

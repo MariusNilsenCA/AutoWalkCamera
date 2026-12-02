@@ -21,8 +21,10 @@ local function Log(...)
   if debug then print("AutoWalkCamera:", ...) end
 end
 
+-- Returns false if the game refused the change (some settings are locked in combat).
 local function SetCVarSafe(name, v)
-  pcall(SetCVar, name, v)
+  local ok, res = pcall(SetCVar, name, v)
+  return ok and res ~= false
 end
 
 -- An optional setting is on unless the user switched it off.
@@ -31,10 +33,17 @@ local function Wanted(s)
   return true
 end
 
+-- Values the game refused stay saved and are tried again when combat ends.
 local function RestoreSaved()
   if db and db.saved then
-    for name, v in pairs(db.saved) do SetCVarSafe(name, v) end
-    db.saved = nil
+    local left = nil
+    for name, v in pairs(db.saved) do
+      if not SetCVarSafe(name, v) then
+        left = left or {}
+        left[name] = v
+      end
+    end
+    db.saved = left
   end
 end
 
@@ -88,8 +97,18 @@ end
 local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_LOGIN")
+f:RegisterEvent("PLAYER_REGEN_DISABLED")  -- entering combat
+f:RegisterEvent("PLAYER_REGEN_ENABLED")   -- leaving combat
 f:SetScript("OnEvent", function(_, event, arg1)
-  if event == "ADDON_LOADED" and arg1 == "AutoWalkCamera" then
+  if event == "PLAYER_REGEN_DISABLED" then
+    -- Combat starts: end autowalk mode now. This event comes just before
+    -- the game locks settings, so the old values can still be put back.
+    enterT = 0
+    Leave()
+  elseif event == "PLAYER_REGEN_ENABLED" then
+    -- Combat ends: put back any value the game refused during combat.
+    if not active then RestoreSaved() end
+  elseif event == "ADDON_LOADED" and arg1 == "AutoWalkCamera" then
     AutoWalkCameraDB = AutoWalkCameraDB or {}
     db = AutoWalkCameraDB
   elseif event == "PLAYER_LOGIN" and db then
@@ -104,11 +123,19 @@ f:SetScript("OnEvent", function(_, event, arg1)
 end)
 
 f:SetScript("OnUpdate", function(_, elapsed)
-  -- In combat the speed is a "secret" value that addons cannot compare.
-  -- Do nothing until it is readable again.
+  -- No autowalk mode in combat: end it and do not start it.
+  if UnitAffectingCombat("player") then
+    enterT, exitT = 0, 0
+    if active then Leave() end
+    return
+  end
+
+  -- The speed can be a "secret" value that addons cannot compare.
+  -- Then end autowalk mode and wait until the speed is readable again.
   local speed = GetUnitSpeed("player")
   if issecretvalue and issecretvalue(speed) then
     enterT, exitT = 0, 0
+    if active then Leave() end
     return
   end
   local moving = speed > 0 and not UnitOnTaxi("player")
