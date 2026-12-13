@@ -9,7 +9,7 @@ When your character is moving and you have released the left stick (autowalk / a
 | CVar | Value | Effect |
 |---|---|---|
 | `GamepadCameraFollowOnStick` | `1` | Camera follows the character |
-| `GamePadTankTurnSpeed` | `1` | Tank controls: left/right on the stick turns the character (optional, see `/awcam tank`) |
+| `GamePadTankTurnSpeed` | `1` | Tank controls: left/right on the stick turns the character |
 | `GamePadRunThreshold` | `0` | Always run, never walk |
 
 Your old values are saved first. When autowalk ends, they are put back. Autowalk ends when you stop, or when you push the stick forward or back. Left and right on the stick don't end it.
@@ -23,18 +23,30 @@ Your old values are saved first. When autowalk ends, they are put back. Autowalk
 
 Copy the `AutoWalkCamera` folder into your game's `Interface/AddOns/` folder.
 
+## Settings window
+
+Type `/awcam` to open the settings window, or find **AutoWalkCamera** under **Options → AddOns**. Changes apply right away, even during autowalk.
+
+| Option | Default | Meaning |
+|---|---|---|
+| Enable AutoWalkCamera | on | Off: the addon does nothing |
+| Follow camera | on | Change `GamepadCameraFollowOnStick` during autowalk |
+| Tank controls | on | Change `GamePadTankTurnSpeed` during autowalk |
+| Always run | on | Change `GamePadRunThreshold` during autowalk |
+
 ## Commands
 
 | Command | Effect |
 |---|---|
-| `/awcam` | Show the state, the current values and the saved values |
+| `/awcam` | Open the settings window |
+| `/awcam status` | Show the state, the current values and the saved values |
 | `/awcam help` | Show the command list |
 | `/awcam tank` | Switch tank controls during autowalk on or off |
 | `/awcam tank on` / `off` | Turn tank controls on or off |
 | `/awcam debug` | Switch debug messages on or off |
 | `/awcam axes` | Show the stick axis numbers (push the left stick for 4 seconds) |
 
-## Settings
+## Advanced settings
 
 You can change these values at the top of `AutoWalkCamera.lua`:
 
